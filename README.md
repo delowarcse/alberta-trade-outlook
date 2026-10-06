@@ -39,8 +39,9 @@ Three things are fixed so that a fresh copy gives the same numbers:
   gradient-boosting stage is not identical across scikit-learn releases.
 - **The tariff lists** are read from a fixed revision of the Budget Lab
   repository (31 August 2026), and BACI from its dated release (`V202601`).
-- **A snapshot of every raw input** as downloaded on 2 October 2026 is attached
-  to this repository's releases. Statistics Canada and the World Bank revise
+- **A snapshot of the raw inputs** as downloaded on 2 October 2026 is attached
+  to this repository's releases (everything except BACI, which CEPII already
+  publishes as a fixed, dated file). Statistics Canada and the World Bank revise
   their data, so a live download made later may differ slightly. To use the
   snapshot instead:
 

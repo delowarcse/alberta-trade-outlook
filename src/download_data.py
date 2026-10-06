@@ -141,6 +141,9 @@ def restore_snapshot():
         z.extractall(str(C.RAW))
     archive.unlink()
     print("Restored the 2 October 2026 snapshot into {}".format(C.RAW))
+    # BACI is not in the snapshot: CEPII publishes it as a dated, unchanging
+    # release, so it is fetched from the source like any file still missing.
+    main()
 
 
 def main(force=False):
