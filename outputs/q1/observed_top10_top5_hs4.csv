@@ -1,0 +1,51 @@
+dest_rank,country,product_rank,hs4,product,exports_cad,share_of_destination_pct
+1,United States,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,110821617128,72.88873945109117
+1,United States,2,2711,Petroleum gases and other gaseous hydrocarbons,11573399330,7.611966962668224
+1,United States,3,0201,Meat of bovine animals; fresh or chilled,2845291330,1.8713830729909096
+1,United States,4,3901,"Polymers of ethylene, in primary forms",2633249849,1.731920785199338
+1,United States,5,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",2129225218,1.4004175915267627
+2,China,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,6319506727,62.00051606194059
+2,China,2,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",611199704,5.996464392228716
+2,China,3,3901,"Polymers of ethylene, in primary forms",588629882,5.775032455864524
+2,China,4,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",437252541,4.289873302225988
+2,China,5,1205,Rape or colza seeds; whether or not broken,431047398,4.228994805713844
+3,Japan,1,1205,Rape or colza seeds; whether or not broken,364110921,15.250167828382361
+3,Japan,2,0203,"Meat of swine; fresh, chilled or frozen",362000224,15.161764867558059
+3,Japan,3,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",345360432,14.464835426572206
+3,Japan,4,1001,Wheat and meslin,230736623,9.664011766634678
+3,Japan,5,0206,"Edible offal of bovine animals, swine, sheep, goats, horses, asses, mules or hinnies; fresh, chilled or frozen",134731524,5.643001168794181
+4,Hong Kong,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,1215445736,86.17580400582546
+4,Hong Kong,2,3901,"Polymers of ethylene, in primary forms",32948764,2.336086379341412
+4,Hong Kong,3,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",28888635,2.0482208905094463
+4,Hong Kong,4,7602,Aluminium; waste and scrap,25766303,1.826845750095019
+4,Hong Kong,5,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",22700000,1.6094430981098427
+5,South Korea,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,399927045,28.702397789459383
+5,South Korea,2,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",179579657,12.888267534166573
+5,South Korea,3,7502,Nickel; unwrought,125241838,8.9884920239866
+5,South Korea,4,0203,"Meat of swine; fresh, chilled or frozen",123515928,8.864625043775732
+5,South Korea,5,0202,Meat of bovine animals; frozen,91377300,6.558065142923172
+6,Singapore,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,1088166780,90.498692191601
+6,Singapore,2,3901,"Polymers of ethylene, in primary forms",42054007,3.4974718075077
+6,Singapore,3,8431,Machinery parts; used solely or principally with the machinery of heading no. 8425 to 8430,17182329,1.4289889490155354
+6,Singapore,4,7502,Nickel; unwrought,12803972,1.0648576506423748
+6,Singapore,5,8412,"Engines and motors; n.e.c. (e.g. reaction engines, hydraulic power engines, pneumatic power engines)",4986717,0.41472628564311065
+7,Mexico,1,0201,Meat of bovine animals; fresh or chilled,231853363,23.36372570533382
+7,Mexico,2,1205,Rape or colza seeds; whether or not broken,206313851,20.790124247518946
+7,Mexico,3,1001,Wheat and meslin,79099200,7.970779411603105
+7,Mexico,4,0206,"Edible offal of bovine animals, swine, sheep, goats, horses, asses, mules or hinnies; fresh, chilled or frozen",67107907,6.762423936921939
+7,Mexico,5,0203,"Meat of swine; fresh, chilled or frozen",62532050,6.301317544366263
+8,Netherlands,1,7502,Nickel; unwrought,237632734,43.90069773835216
+8,Netherlands,2,2309,Preparations of a kind used in animal feeding,117699809,21.744073940464702
+8,Netherlands,3,1205,Rape or colza seeds; whether or not broken,54012966,9.978452271301528
+8,Netherlands,4,8105,"Cobalt; mattes and other intermediate products of cobalt metallurgy, cobalt and articles thereof, including waste and scrap",39899692,7.371140704652868
+8,Netherlands,5,0201,Meat of bovine animals; fresh or chilled,14837969,2.7411930214969433
+9,Peru,1,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",286256811,56.48406269696622
+9,Peru,2,1001,Wheat and meslin,172856620,34.10798900315306
+9,Peru,3,1514,"Rape, colza or mustard oil and their fractions; whether or not refined, but not chemically modified",17654394,3.483556929490646
+9,Peru,4,8705,"Special purpose motor vehicles; not those for the transport of persons or goods (e.g. breakdown lorries, road sweeper lorries, spraying lorries, mobile workshops, mobile radiological units etc)",5233384,1.0326489313587017
+9,Peru,5,8431,Machinery parts; used solely or principally with the machinery of heading no. 8425 to 8430,4547983,0.89740592029699
+10,Indonesia,1,1001,Wheat and meslin,258215425,57.47972721305874
+10,Indonesia,2,2503,"Sulphur of all kinds; other than sublimed, precipitated and colloidal sulphur",98721609,21.97580239582606
+10,Indonesia,3,2301,"Flours, meal and pellets, of meat or meat offal, of fish or of crustaceans, molluscs or other aquatic invertebrates, unfit for human consumption; greaves",38511659,8.572840502624265
+10,Indonesia,4,3901,"Polymers of ethylene, in primary forms",13344168,2.970462111336794
+10,Indonesia,5,4705,Wood pulp obtained by a combination of mechanical and chemical pulping processes,7801859,1.7367232305147813

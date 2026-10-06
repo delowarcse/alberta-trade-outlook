@@ -1,0 +1,52 @@
+{
+  "train_year": 2024,
+  "target_year": 2025,
+  "training_rows": 51576,
+  "training_pairs": 42,
+  "products_hs4": 1228,
+  "selected_model": "Hybrid PPML + GBM (50 trees, 7 leaves)",
+  "gbm_params": {
+    "learning_rate": 0.05,
+    "max_iter": 50,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 50,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 0
+  },
+  "baseline_coefficients": {
+    "ln_supply": 0.636,
+    "ln_demand": 0.3565,
+    "ln_dist": -0.1896,
+    "contig": 1.8267,
+    "fta": 0.4897,
+    "ln_gdp_o": 0.2782,
+    "ln_gdp_d": 0.6074,
+    "ln_gdppc_o": -0.238,
+    "ln_gdppc_d": -0.0305
+  },
+  "baseline_features_dropped_by_sign_rule": [
+    "comlang"
+  ],
+  "alberta_inputs": {
+    "gdp_year": 2024,
+    "pop_year": 2025,
+    "canada_proxies": [
+      "lpi_o",
+      "comlang",
+      "fta"
+    ]
+  },
+  "destinations_scored": 197,
+  "usd_cad": {
+    "2024": 1.3698,
+    "2025": 1.3978
+  },
+  "alberta_observed_total_cad": 176972486869.0,
+  "alberta_potential_total_cad": 108210727100.91345,
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  }
+}

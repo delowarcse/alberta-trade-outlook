@@ -1,0 +1,51 @@
+dest_rank,country,product_rank,hs4,product,potential_cad,observed_cad,gap_cad,share_of_destination_pct
+1,United States,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,9647692885.870148,110821617128.0,-101173924242.12985,27.313197123811612
+1,United States,2,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",3694968976.558581,2129225218.0,1565743758.5585809,10.46067875677519
+1,United States,3,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",917103808.7749404,10306597.0,906797211.7749404,2.5963758805750112
+1,United States,4,8411,"Turbo-jets, turbo-propellers and other gas turbines",832434091.9756792,362189218.0,470244873.97567916,2.3566708347456067
+1,United States,5,1001,Wheat and meslin,720626513.8133999,260088249.0,460538264.8133999,2.0401368759631
+2,China,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,8169055646.974761,6319506727.000001,1849548919.97476,62.657027122353554
+2,China,2,2711,Petroleum gases and other gaseous hydrocarbons,1240515052.8607152,16546460.0,1223968592.8607152,9.514806689016282
+2,China,3,3901,"Polymers of ethylene, in primary forms",279375304.43651456,588629882.0,-309254577.56348544,2.1428212493419627
+2,China,4,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",244809488.84887695,185722.0,244623766.84887695,1.8776998768877387
+2,China,5,1001,Wheat and meslin,159613719.14459375,355305730.0,-195692010.85540625,1.2242444612610965
+3,Germany,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,2320381488.038045,0.0,2320381488.038045,42.48561439036221
+3,Germany,2,2711,Petroleum gases and other gaseous hydrocarbons,484763294.9071947,0.0,484763294.9071947,8.875896711037209
+3,Germany,3,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",221829169.0145809,2444.0,221826725.0145809,4.061637529808394
+3,Germany,4,3901,"Polymers of ethylene, in primary forms",103711327.69478263,548025.0,103163302.69478263,1.8989289041771493
+3,Germany,5,0201,Meat of bovine animals; fresh or chilled,90992859.24667232,66467.0,90926392.24667232,1.6660568747681888
+4,Japan,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,2875986002.5790396,0.0,2875986002.5790396,56.93235687775665
+4,Japan,2,2711,Petroleum gases and other gaseous hydrocarbons,578883222.4359506,78497450.0,500385772.43595064,11.459439016989299
+4,Japan,3,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",143841766.19740373,0.0,143841766.19740373,2.84745849240355
+4,Japan,4,0201,Meat of bovine animals; fresh or chilled,77538906.37081671,79340094.0,-1801187.6291832924,1.5349423416719064
+4,Japan,5,1001,Wheat and meslin,71817403.83382489,230736623.0,-158919219.16617513,1.421680794494381
+5,India,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,2465487845.4363365,0.0,2465487845.4363365,67.65014005638776
+5,India,2,2711,Petroleum gases and other gaseous hydrocarbons,329444672.2558036,0.0,329444672.2558036,9.039581460597944
+5,India,3,3901,"Polymers of ethylene, in primary forms",67996446.40648668,9257827.0,58738619.406486675,1.8657439870369328
+5,India,4,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",60288893.3940689,51571.0,60237322.3940689,1.6542576307982482
+5,India,5,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",58913729.42580601,0.0,58913729.42580601,1.6165247191452126
+6,South Korea,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,2037012914.2596498,399927045.0,1637085869.2596498,59.97597746069466
+6,South Korea,2,2711,Petroleum gases and other gaseous hydrocarbons,406224260.16694564,50648886.99999999,355575373.16694564,11.960502018032152
+6,South Korea,3,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",91568209.71320444,148443.0,91419766.71320444,2.696052068904695
+6,South Korea,4,1001,Wheat and meslin,49051180.399733484,20760505.0,28290675.399733484,1.444218870425822
+6,South Korea,5,0201,Meat of bovine animals; fresh or chilled,48637831.49720384,22418977.0,26218854.49720384,1.4320485968414098
+7,United Kingdom,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,1272467869.7441335,0.0,1272467869.7441335,42.75308093601653
+7,United Kingdom,2,2711,Petroleum gases and other gaseous hydrocarbons,332854760.38497335,0.0,332854760.38497335,11.183438772044296
+7,United Kingdom,3,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",156542018.36680275,28450.000000000004,156513568.36680275,5.259585519019082
+7,United Kingdom,4,0201,Meat of bovine animals; fresh or chilled,43099475.155580625,0.0,43099475.155580625,1.4480800603608854
+7,United Kingdom,5,3901,"Polymers of ethylene, in primary forms",42010579.26227071,4352412.0,37658167.26227071,1.4114947324602793
+8,Italy,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,1467458635.41861,0.0,1467458635.41861,49.65879124582574
+8,Italy,2,2711,Petroleum gases and other gaseous hydrocarbons,336000250.2316846,0.0,336000250.2316846,11.370246412459004
+8,Italy,3,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",85346126.35617176,6093.000000000001,85340033.35617176,2.888112393813408
+8,Italy,4,0201,Meat of bovine animals; fresh or chilled,62363171.044611104,8222552.000000001,54140619.044611104,2.1103693266615617
+8,Italy,5,3901,"Polymers of ethylene, in primary forms",61171411.44103555,1365999.0,59805412.44103555,2.0700401889667988
+9,Netherlands,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,1544293209.543089,0.0,1544293209.543089,53.52613401138524
+9,Netherlands,2,2711,Petroleum gases and other gaseous hydrocarbons,275251985.8018304,0.0,275251985.8018304,9.540399833324265
+9,Netherlands,3,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",120624388.21543297,107079.0,120517309.21543297,4.180914044536225
+9,Netherlands,4,0201,Meat of bovine animals; fresh or chilled,48588617.4858154,14837969.0,33750648.4858154,1.6841107860230637
+9,Netherlands,5,3901,"Polymers of ethylene, in primary forms",39761578.40535414,399.0,39761179.40535414,1.378160287876215
+10,France,1,2709,Petroleum oils and oils obtained from bituminous minerals; crude,1132388643.8230166,0.0,1132388643.8230166,42.24120678541231
+10,France,2,2711,Petroleum gases and other gaseous hydrocarbons,246703858.86377642,0.0,246703858.86377642,9.202731565588433
+10,France,3,2710,"Petroleum oils and oils from bituminous minerals, not crude; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; these being the basic constituents of the preparations; waste oils",156354776.91274458,5643.0,156349133.91274458,5.8324626438858065
+10,France,4,0201,Meat of bovine animals; fresh or chilled,42662135.51157084,1822.9999999999998,42660312.51157084,1.5914148361357106
+10,France,5,3901,"Polymers of ethylene, in primary forms",42476071.15543142,882004.0,41594067.15543142,1.5844741245823473

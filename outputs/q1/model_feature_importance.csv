@@ -1,0 +1,29 @@
+feature,label,deviance_increase_pct
+ln_supply,Exporter supply of product (to other markets),661.2923174003336
+ln_demand,Importer demand for product (from other suppliers),224.4531331853057
+contig,Shared land border,132.47558779845684
+ln_gdp_d,Importer GDP,113.03762996072875
+ln_gdp_o,Exporter GDP,23.400580056763186
+ln_rca,Exporter revealed comparative advantage,19.096658669759485
+fta,Free-trade agreement in force,12.37592426033051
+ln_dist,Distance,11.267405320739458
+ln_gdppc_o,Exporter GDP per capita,8.08673499423586
+ln_world,World trade in product,7.665215413695166
+gdppc_gap,Income gap (GDP per capita),7.050410307852976
+openness_d,Importer trade openness,3.6286473544794973
+lpi_o,Exporter logistics performance,3.1304309464938265
+ln_pop_o,Exporter population,2.6236721250226136
+imp_share,Product share of importer's imports,2.5371028160410996
+hs_section,HS section,1.8251116967677412
+hs2,HS chapter,1.8246757146635522
+internet_d,Importer internet use,1.6637781514548051
+exp_share,Product share of exporter's exports,1.0056385575444748
+ln_gdppc_d,Importer GDP per capita,0.285709355570137
+tariff_d,Importer applied tariff,0.13003522732435435
+comlang,Common official language,0.0
+ln_pop_d,Importer population,0.0
+lpi_d,Importer logistics performance,0.0
+urban_d,Importer urbanisation,0.0
+life_exp_d,Importer life expectancy,0.0
+manuf_share_d,Importer manufacturing share of GDP,0.0
+landlocked_d,Importer landlocked,0.0
