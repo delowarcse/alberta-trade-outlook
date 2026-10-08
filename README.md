@@ -16,7 +16,7 @@ from the run of 2 October 2026 with the package versions pinned in
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python src/run_all.py                  # download (~360 MB) + analysis + attachments + reports + dashboard
+.venv/bin/python src/run_all.py                  # download (~345 MB) + analysis + attachments + reports + dashboard
 .venv/bin/python src/run_all.py --skip-download  # re-run on data already in data/raw
 .venv/bin/python src/make_dashboard.py           # only rebuild and show the dashboard
 ```
@@ -25,7 +25,10 @@ The run ends by opening the dashboard in its own desktop window (no web browser
 is launched); the script finishes when that window is closed. Add `--no-window`
 to either command to skip the window, for example on a server. The window uses
 the operating system's built-in web view through `pywebview`; on Linux that
-needs the GTK or Qt extras (`pip install "pywebview[qt]"`).
+needs the GTK or Qt extras (`pip install "pywebview[qt]"`). On Windows, if
+Python's packages are on a network drive, `src/local_webview.py` copies the two
+window packages to the local temporary folder first, because .NET will not load
+them from a network location.
 
 The analysis takes about four minutes after the download. It was run on Python
 3.13 with the pinned versions, on macOS. Other scikit-learn releases change the

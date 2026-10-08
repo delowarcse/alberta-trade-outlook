@@ -4,32 +4,30 @@ Writes two archives into dist/:
   AlbertaTradeOutlook-Windows-full.zip       code, results and the raw data
   AlbertaTradeOutlook-Windows-code-only.zip  code and results; data is downloaded on first run
 
-Left out on purpose: the Python environment (.venv, rebuilt by setup_windows.bat),
-build folders, caches, and personal files that are not needed to run the analysis.
+The archives hold the files git would track (so everything it ignores is left
+out: the Python environment, build folders, caches and personal files), plus
+data/raw in the full archive. Needs git on the machine that builds them.
 """
-import os
+import subprocess
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOP = "AlbertaTradeOutlook"
-SKIP_DIRS = {".venv", "build", "dist", "memory", "__pycache__", ".git", ".vscode", ".claude"}
-SKIP_FILES = {"CLAUDE.md", ".DS_Store", "JD_Trade_Data_Scientist.md",
-              "Written Assessment Trade Data Scientist Recruitment.pdf"}
+SKIP_DIRS = {".vscode"}
 ALREADY_COMPRESSED = {".zip", ".png", ".icns", ".ico"}
 
 
 def project_files(with_data):
-    for folder, subfolders, names in os.walk(ROOT):
-        subfolders[:] = [d for d in subfolders if d not in SKIP_DIRS]
-        rel = Path(folder).relative_to(ROOT)
-        if rel.parts[:2] == ("data", "processed"):
-            continue
-        if rel.parts[:2] == ("data", "raw") and not with_data:
-            continue
-        for name in names:
-            if name not in SKIP_FILES and not name.endswith((".pyc", ".part")):
-                yield rel / name
+    listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                            cwd=ROOT, check=True, capture_output=True).stdout.decode("utf-8")
+    for name in listed.split("\0"):
+        if name and Path(name).parts[0] not in SKIP_DIRS and (ROOT / name).is_file():
+            yield Path(name)
+    if with_data:
+        for path in (ROOT / "data" / "raw").rglob("*"):
+            if path.is_file() and path.suffix != ".part":
+                yield path.relative_to(ROOT)
 
 
 def main():

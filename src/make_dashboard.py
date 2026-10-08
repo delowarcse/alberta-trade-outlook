@@ -21,6 +21,7 @@ import app_icon
 import config as C
 import dashboard_map
 import data_prep as D
+import local_webview
 
 TEMPLATE = C.ROOT / "src" / "dashboard_template.html"
 OUTPUT = C.ROOT / "outputs" / "dashboard.html"
@@ -215,6 +216,7 @@ def render(fragment=False):
 def show(html, close_after=None):
     """Display the dashboard in a native desktop window and wait until it is
     closed. `close_after` (seconds) closes it automatically, for smoke tests."""
+    local_webview.prepare()
     try:
         import webview   # pywebview: the operating system's own web view
     except ImportError:

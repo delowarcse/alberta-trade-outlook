@@ -11,6 +11,9 @@ import sys
 import time
 from pathlib import Path
 
+import local_webview
+
+local_webview.prepare()   # must run before pywebview is imported
 import webview
 
 import app_icon
