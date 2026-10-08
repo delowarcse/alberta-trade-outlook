@@ -185,6 +185,7 @@ def build_data():
     return {
         "year": C.TARGET_YEAR, "trainYear": C.TRAIN_YEAR, "exposureYear": C.EXPOSURE_YEAR,
         "generated": datetime.date.today().strftime("%B %d, %Y").replace(" 0", " "),
+        "author": C.AUTHOR, "authorTitle": C.AUTHOR_TITLE,
         "map": dict(dashboard_map.frame(), land=dashboard_map.land_paths()),
         "q1": _q1(), "q2": _q2(),
     }

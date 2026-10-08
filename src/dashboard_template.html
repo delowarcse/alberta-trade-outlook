@@ -809,7 +809,7 @@ function renderTrust(root) {
       li("Budget Lab at Yale.", "The U.S. Section 338 and Section 232 product lists."),
       li("Natural Earth.", "Country outlines for the map.")))));
   root.append(h("footer", {},
-    h("div", { class: "by" }, "Delowar Hossain", h("span", { text: "Analysis, trade model and dashboard design" })),
+    h("div", { class: "by" }, D.author, h("span", { text: D.authorTitle })),
     h("div", { text: "Alberta Trade Outlook, " + D.generated + ". Built from public data; figures are estimates, not forecasts." })));
 }
 

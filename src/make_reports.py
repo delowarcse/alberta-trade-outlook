@@ -4,6 +4,7 @@ Every figure in the text is read from the result tables, so the reports always
 match the analysis. For each question this writes, into outputs/submission:
 
   Question_N_report.pdf    the one-page report (Arial 12, single spacing)
+                           with the author's name and title in the page header
   Question_N_report.docx   the same text, editable in Word
   Question_N_<topic>.pdf   the report followed by its four attachments
 
@@ -31,6 +32,8 @@ import config as C
 
 OUT = C.ROOT / "outputs" / "submission"
 MARGIN = 1.0           # inches, all sides
+HEADER = 0.62          # inches from the top edge to the author line
+BYLINE = "{} | {}".format(C.AUTHOR, C.AUTHOR_TITLE)
 SIZE, LEADING = 12, 13.8   # Arial 12 with single line spacing
 
 ATTACHMENTS = {
@@ -231,9 +234,15 @@ def write_pdf(path, title, methodology, analysis, footer):
     story += [Paragraph(t, bullet, bulletText="\u2022") for t in analysis]
     if footer:
         story += [Spacer(1, 4), Paragraph(footer, body)]
+    def header(canvas, doc):
+        # In the top margin, so it does not take space from the one-page body.
+        canvas.setFont(regular, SIZE)
+        canvas.drawString(MARGIN * inch + 6, letter[1] - HEADER * inch, BYLINE)   # 6 pt: the text frame's own padding
+
     buffer = io.BytesIO()
     SimpleDocTemplate(buffer, pagesize=letter, leftMargin=MARGIN * inch, rightMargin=MARGIN * inch,
-                      topMargin=MARGIN * inch, bottomMargin=MARGIN * inch, title=title).build(story)
+                      topMargin=MARGIN * inch, bottomMargin=MARGIN * inch, title=title,
+                      author=C.AUTHOR).build(story, onFirstPage=header)
     pages = len(PdfReader(io.BytesIO(buffer.getvalue())).pages)
     if pages != 1:
         sys.exit("{} runs to {} pages; shorten the text in make_reports.py.".format(path.name, pages))
@@ -253,6 +262,11 @@ def write_docx(path, title, methodology, analysis, footer):
         fmt = doc.styles[style].paragraph_format
         fmt.space_before = fmt.space_after = Pt(0)
         fmt.line_spacing_rule = WD_LINE_SPACING.SINGLE
+
+    doc.core_properties.author = C.AUTHOR
+    doc.core_properties.title = title
+    section.header_distance = Inches(HEADER) - Pt(SIZE)
+    section.header.paragraphs[0].text = BYLINE
 
     def heading(text, gap=0):
         p = doc.add_paragraph()

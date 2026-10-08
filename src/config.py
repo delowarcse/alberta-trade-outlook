@@ -7,6 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY_URL = "https://github.com/delowarcse/alberta-trade-outlook"
+# Shown at the top of each report and at the foot of the dashboard.
+AUTHOR = "Delowar Hossain, PhD"
+AUTHOR_TITLE = "AI/ML Research Lead and Senior Data Scientist"
 RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 OUT_Q1 = ROOT / "outputs" / "q1"
