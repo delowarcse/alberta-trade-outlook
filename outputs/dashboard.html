@@ -272,7 +272,10 @@ td.text, th.text { text-align: left; min-width: 190px; }
 .notes ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
 .notes li { color: var(--ink-2); max-width: 58ch; font-size: 15px; }
 .notes li strong { color: var(--ink); font-weight: 600; }
-footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--hair-2); color: var(--muted); font-size: 13.5px; }
+footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--hair-2); color: var(--muted); font-size: 13.5px;
+  display: flex; flex-wrap: wrap; gap: 6px 32px; justify-content: space-between; align-items: baseline; }
+footer .by { font: 600 16px/1.3 var(--display); color: var(--ink); letter-spacing: -.005em; }
+footer .by span { display: block; margin-top: 3px; font: 400 13.5px/1.4 var(--body); color: var(--ink-2); letter-spacing: 0; }
 
 /* Tooltip */
 .tip { position: fixed; z-index: 30; pointer-events: none; max-width: 300px; padding: 11px 13px; border-radius: 10px; background: var(--ink); color: var(--tip-ink);
@@ -847,7 +850,9 @@ function renderTrust(root) {
       li("World Bank.", "Size, income and other indicators for each country."),
       li("Budget Lab at Yale.", "The U.S. Section 338 and Section 232 product lists."),
       li("Natural Earth.", "Country outlines for the map.")))));
-  root.append(h("footer", { text: "Alberta Trade Outlook. Built from public data; figures are estimates, not forecasts." }));
+  root.append(h("footer", {},
+    h("div", { class: "by" }, "Delowar Hossain", h("span", { text: "Analysis, trade model and dashboard design" })),
+    h("div", { text: "Alberta Trade Outlook, " + D.generated + ". Built from public data; figures are estimates, not forecasts." })));
 }
 
 renderAtlas(document.getElementById("atlas"));
