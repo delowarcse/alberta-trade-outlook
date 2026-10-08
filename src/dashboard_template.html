@@ -7,40 +7,56 @@
 :root {
   color-scheme: dark;
   --ground: #0a1220; --panel: #0f1a2c; --panel-2: #152238; --land: #1b2a42; --land-hi: #3a5683;
-  --ink: #f5f2ea; --ink-2: #aeb9ca; --muted: #7a879d; --hair: rgba(255,255,255,.13); --hair-2: rgba(255,255,255,.07);
-  --gold: #eda100; --gold-rgb: 237,161,0; --sky: #5598e7; --sky-rgb: 85,152,231; --neutral: #55627a;
-  --on-gold: #1b1403;
+  --ink: #f5f2ea; --ink-2: #bcc6d6; --muted: #94a1b6; --hair: rgba(255,255,255,.14); --hair-2: rgba(255,255,255,.08);
+  --gold: #eda100; --gold-rgb: 237,161,0; --sky: #5598e7; --sky-rgb: 85,152,231; --neutral: #55627a; --steel-rgb: 143,163,194;
+  --sea-0: #16253d; --sea-1: #0c1626; --land-stroke: #24354f; --bar: rgba(10,18,32,.86);
+  --tip-ink: #10192a; --tip-muted: #4a556a;
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
+/* Light theme: chosen with the switch in the top bar, and always used for printing. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: #f7f5ef; --panel: #ffffff; --panel-2: #eceff5; --land: #d7dee9; --land-hi: #9db3d4;
+  --ink: #0f1a2c; --ink-2: #3d4a60; --muted: #5d6a80; --hair: rgba(15,26,44,.2); --hair-2: rgba(15,26,44,.1);
+  --gold: #c07a00; --gold-rgb: 192,122,0; --sky: #2b6fd6; --sky-rgb: 43,111,214; --neutral: #9aa6b9; --steel-rgb: 92,110,140;
+  --sea-0: #f1f5fa; --sea-1: #e1e8f1; --land-stroke: #c1cbd9; --bar: rgba(247,245,239,.9);
+  --tip-ink: #f5f2ea; --tip-muted: #bcc6d6;
+}
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--ink); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  background: radial-gradient(1100px 760px at 76% 420px, rgba(var(--sky-rgb), .11), transparent 62%),
+    radial-gradient(900px 600px at 0% 0%, rgba(var(--gold-rgb), .06), transparent 60%), var(--ground); }
 .shell { max-width: 1280px; margin-inline: auto; padding-inline: clamp(16px, 3.4vw, 44px); padding-block: 0 80px; }
 button { font: inherit; color: inherit; }
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 
 /* Top bar */
 .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: center;
-  justify-content: space-between; padding-block: 14px; background: rgba(10,18,32,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  justify-content: space-between; padding-block: 12px; background: var(--bar); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--hair-2); }
 .brand { font: 700 17px/1 var(--display); letter-spacing: -.01em; }
 .brand i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); margin-right: 9px; }
 .topbar nav { display: flex; flex-wrap: wrap; gap: 4px 4px; }
 .topbar a { color: var(--ink-2); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; }
-.topbar a:hover { color: var(--ink); background: var(--hair-2); }
+.topbar a:hover, .topbar a[aria-current="true"] { color: var(--ink); background: var(--hair-2); }
+.topbar a[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--gold); }
+.topbar .ghost { margin-left: 8px; padding: 5px 11px; }
+.topbar nav { align-items: center; }
 
 /* Type */
-.eyebrow { margin: 0 0 14px; font: 500 12px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.eyebrow { margin: 0 0 14px; font: 500 12.5px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.eyebrow b { font-weight: 500; color: var(--muted); margin-right: 12px; }
 h1 { margin: 0; font: 700 clamp(34px, 5vw, 64px)/1.02 var(--display); letter-spacing: -.025em; text-wrap: balance; max-width: 17ch; }
 h1 em, h2 em { font-style: normal; color: var(--gold); }
 h2 { margin: 0; font: 700 clamp(26px, 3.4vw, 42px)/1.08 var(--display); letter-spacing: -.02em; text-wrap: balance; max-width: 22ch; }
 h3 { margin: 0; font: 600 19px/1.25 var(--display); letter-spacing: -.005em; }
 .dek { margin: 18px 0 0; max-width: 58ch; color: var(--ink-2); font-size: 17.5px; }
 .sub { margin: 6px 0 0; color: var(--ink-2); font-size: 14.5px; max-width: 66ch; }
-.fine { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; max-width: 80ch; }
+.fine { margin: 16px 0 0; color: var(--muted); font-size: 14px; max-width: 80ch; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* Atlas (opening screen) */
@@ -49,13 +65,24 @@ h3 { margin: 0; font: 600 19px/1.25 var(--display); letter-spacing: -.005em; }
 .atlas-text { display: grid; gap: 18px; min-width: 0; }
 .atlas-text h1 { font-size: clamp(32px, 3.5vw, 52px); max-width: 15ch; }
 .atlas-text .dek { margin-top: 0; font-size: 16.5px; }
+.share-strip { display: grid; gap: 8px; max-width: 520px; }
+.share-bar { display: flex; gap: 3px; height: 14px; }
+.share-bar i { border-radius: 4px; min-width: 4px; }
+.share-bar i:first-child { background: var(--gold); box-shadow: 0 0 22px rgba(var(--gold-rgb), .45); }
+.share-bar i:last-child { background: var(--neutral); }
+.share-labels { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink-2); }
+.share-labels b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .map-wrap { margin: 0; position: sticky; top: 72px; min-width: 0; }
 @media (max-width: 920px) { .atlas-grid { grid-template-columns: minmax(0, 1fr); } .map-wrap { position: relative; top: 0; } }
 .map-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
-.land { fill: var(--land); stroke: #24354f; stroke-width: .5; transition: fill .25s; }
+.land { fill: var(--land); stroke: var(--land-stroke); stroke-width: .5; transition: fill .25s; }
+.halo { fill: none; stroke: rgba(var(--sky-rgb), .5); stroke-width: 10; }
+.pulse { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1 30; opacity: .95; pointer-events: none; }
+.leader { stroke: var(--muted); stroke-width: 1; }
+.map-hint { margin: 10px 0 0; color: var(--muted); font-size: 13.5px; }
 .land.on { fill: var(--land-hi); }
 .ring { fill: none; stroke: var(--hair-2); stroke-width: 1; }
-.ring-label { font: 500 14px var(--mono); fill: var(--muted); letter-spacing: .06em; }
+.ring-label { font: 500 13px var(--mono); fill: var(--muted); letter-spacing: .06em; }
 .flow { stroke-linecap: round; fill: none; opacity: .72; transition: stroke-width .6s ease, stroke .4s ease, opacity .25s; }
 .flow.dim { opacity: .2; }
 .flow.on { opacity: 1; }
@@ -65,7 +92,7 @@ h3 { margin: 0; font: 600 19px/1.25 var(--display); letter-spacing: -.005em; }
 .map-label tspan { font-weight: 400; fill: var(--ink-2); }
 .home { fill: var(--ink); stroke: var(--ground); stroke-width: 2; }
 .home-ring { fill: none; stroke: var(--ink); stroke-width: 1.5; opacity: .55; transform-origin: center; transform-box: fill-box; }
-.map-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 6px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+.map-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 6px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 13.5px; }
 .map-key i { display: inline-block; vertical-align: middle; margin-right: 7px; }
 .key-line { width: 26px; height: 5px; border-radius: 3px; }
 .key-ring { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--hair); }
@@ -82,8 +109,8 @@ h3 { margin: 0; font: 600 19px/1.25 var(--display); letter-spacing: -.005em; }
 .rank .n { font: 500 12px var(--mono); color: var(--muted); }
 .rank .name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rank .v { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
-.rank .v small { font-weight: 400; color: var(--muted); font-size: 12.5px; margin-left: 8px; }
-.manifest { background: var(--panel); border: 1px solid var(--hair-2); border-radius: 14px; padding: 18px 18px 16px; }
+.rank .v small { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 8px; }
+.manifest { background: var(--panel); border: 1px solid var(--hair); border-radius: 14px; padding: 18px 18px 16px; box-shadow: 0 18px 50px rgba(0,0,0,.18); }
 .manifest-head { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: space-between; align-items: baseline; }
 .manifest-head .km { font: 500 11.5px var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 .manifest-total { margin: 8px 0 14px; font: 700 30px/1.05 var(--display); letter-spacing: -.02em; }
@@ -104,7 +131,7 @@ h3 { margin: 0; font: 600 19px/1.25 var(--display); letter-spacing: -.005em; }
 .split { display: grid; gap: 28px 44px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
 .split.wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 @media (max-width: 980px) { .split.wide-right { grid-template-columns: minmax(0, 1fr); } }
-.fig { margin: 0; background: var(--panel); border: 1px solid var(--hair-2); border-radius: 16px; padding: clamp(18px, 2.6vw, 30px); min-width: 0; }
+.fig { margin: 0; background: var(--panel); border: 1px solid var(--hair); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.16); padding: clamp(18px, 2.6vw, 30px); min-width: 0; }
 .fig-head { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
 .fig-head > div { flex: 1 1 300px; min-width: 0; }
 .ghost { flex: none; font-size: 13px; font-weight: 500; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--hair); background: transparent; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
@@ -120,7 +147,8 @@ h3 { margin: 0; font: 600 19px/1.25 var(--display); letter-spacing: -.005em; }
 .fact dt { color: var(--ink-2); font-size: 14px; line-height: 1.4; }
 .fact dd { margin: 8px 0 0; }
 .fact .big { font: 700 clamp(30px, 3.4vw, 44px)/1 var(--display); letter-spacing: -.025em; }
-.fact .note { margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+.fact .note { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.fact.lead { border-top: 2px solid var(--gold); }
 
 /* One hundred squares */
 .waffle { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; max-width: 620px; }
@@ -133,38 +161,49 @@ h3 { margin: 0; font: 600 19px/1.25 var(--display); letter-spacing: -.005em; }
 
 /* Gap chart (sold versus potential) */
 .gap-rows { display: grid; gap: 14px; }
-.gap-row { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) minmax(190px, auto); gap: 14px; align-items: center; border-radius: 8px; }
+.gap-row { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) minmax(300px, auto); gap: 14px; align-items: center; border-radius: 8px; }
 .gap-row .name { font-weight: 500; font-size: 15px; }
 .gap-track { position: relative; height: 22px; border-left: 1px solid var(--hair); margin-right: 8px; }
 .gap-range { position: absolute; top: 8px; height: 6px; border-radius: 3px; background: rgba(var(--sky-rgb), .28); }
 .gap-link { position: absolute; top: 10px; height: 2px; background: var(--ink-2); }
-.gap-dot { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--panel); }
+.gap-dot { position: absolute; top: 3px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; border: 2px solid var(--panel); }
+.gap-pill { display: inline-block; min-width: 92px; margin-left: 14px; padding: 2px 9px; border-radius: 999px; text-align: center; font-weight: 600;
+  background: rgba(var(--sky-rgb), .2); color: var(--ink); }
+.gap-pill.down { background: var(--hair-2); color: var(--ink-2); }
 .gap-vals { font-variant-numeric: tabular-nums; font-size: 14px; text-align: right; white-space: nowrap; }
 .gap-vals i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 6px 0 12px; }
 .gap-row:hover .gap-link, .gap-row:focus-visible .gap-link { background: var(--ink); }
-@media (max-width: 640px) { .gap-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } .gap-vals { text-align: left; } .gap-vals i:first-child { margin-left: 0; } }
+@media (max-width: 860px) { .gap-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } .gap-vals { text-align: left; white-space: normal; } .gap-vals i:first-child { margin-left: 0; } }
 .callout { border-left: 3px solid var(--gold); padding: 4px 0 4px 20px; max-width: 70ch; }
 .callout p { margin: 8px 0 0; color: var(--ink-2); }
 .trio { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-top: 16px; }
 .trio span { display: block; color: var(--muted); font-size: 13.5px; }
 .trio strong { font: 700 28px/1.15 var(--display); letter-spacing: -.02em; }
 
-/* Province tiles and ranked bars */
-.tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
-.prov-split { display: grid; gap: 28px 40px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
-@media (max-width: 860px) { .prov-split { grid-template-columns: minmax(0, 1fr); } }
-.tile { aspect-ratio: 1; min-height: 62px; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--hair-2); overflow: hidden; }
-.tile.ab { outline: 2px solid var(--ink); outline-offset: 2px; }
-.tile b { font: 500 12px var(--mono); letter-spacing: .05em; }
-.tile span { font-size: clamp(10.5px, 1.05vw, 13px); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bars { display: grid; gap: 9px; }
-.bar-row { display: grid; grid-template-columns: minmax(90px, 170px) minmax(0, 1fr) 84px; gap: 12px; align-items: center; font-size: 14.5px; border-radius: 6px; }
-.bar-row.em { font-weight: 600; }
-.bar-track { height: 12px; border-left: 1px solid var(--hair); }
-.bar-track i { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; }
-.bar-row .v { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bar-row:hover .bar-track i, .bar-row:focus-visible .bar-track i { filter: brightness(1.2); }
-.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+/* Provinces: one row each, two measures side by side */
+.prov { display: grid; gap: 6px; }
+.prov-row { display: grid; grid-template-columns: minmax(110px, 190px) minmax(0, 1.5fr) minmax(0, 1fr); gap: 6px 32px; align-items: center;
+  font-size: 14.5px; padding: 6px 10px; margin-inline: -10px; border-radius: 8px; }
+.prov-row.head { color: var(--ink-2); font-size: 13px; padding-block: 0 4px; }
+.prov-row.em { background: rgba(var(--gold-rgb), .12); font-weight: 600; }
+.prov-row:not(.head):hover, .prov-row:focus-visible { background: var(--panel-2); }
+.prov-row.em:hover { background: rgba(var(--gold-rgb), .18); }
+.prov-cell { display: grid; grid-template-columns: minmax(0, 1fr) 76px; gap: 12px; align-items: center; }
+.prov-cell .v { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prov-track { position: relative; height: 14px; border-left: 1px solid var(--hair); }
+.prov-track i { position: absolute; left: 0; top: 0; bottom: 0; min-width: 2px; border-radius: 0 4px 4px 0; }
+.prov-track .gross { background: rgba(var(--steel-rgb), .34); }
+.prov-track .net { background: rgb(var(--steel-rgb)); }
+.prov-row.em .gross { background: rgba(var(--gold-rgb), .38); }
+.prov-row.em .net { background: var(--gold); }
+.prov-track .ref { position: absolute; top: -7px; bottom: -7px; border-left: 1.5px dashed var(--ink-2); }
+.sw-dash { width: 0; height: 14px; border-left: 1.5px dashed var(--ink-2); }
+.sw-box { width: 22px; height: 10px; border-radius: 0 3px 3px 0; }
+@media (max-width: 760px) {
+  .prov-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 8px; }
+  .prov-row.head { display: none; }
+  .prov-cell::before { content: attr(data-k); grid-column: 1 / -1; font-size: 12px; font-weight: 400; color: var(--muted); }
+}
 
 /* Tables (heat table and the table views) */
 .tbl-wrap { overflow-x: auto; }
@@ -175,7 +214,8 @@ th:first-child, td:first-child { text-align: left; padding-left: 0; }
 td.text, th.text { text-align: left; min-width: 190px; }
 .heat { border-collapse: separate; border-spacing: 4px; }
 .heat th, .heat td { border: 0; }
-.heat td.cell { text-align: center; border-radius: 6px; font-weight: 600; min-width: 52px; padding: 10px 4px; }
+.heat td.cell { text-align: center; border-radius: 6px; font-weight: 600; min-width: 52px; padding: 11px 4px; }
+.heat td.cell.peak { box-shadow: inset 0 0 0 2px var(--ink); }
 .heat thead th { text-align: center; vertical-align: bottom; line-height: 1.25; white-space: normal; min-width: 52px; font-size: 12.5px; }
 .heat thead th:first-child, .heat tbody th { text-align: left; white-space: nowrap; }
 .heat tbody th { color: var(--ink); font-weight: 500; font-size: 14.5px; padding-left: 0; }
@@ -185,29 +225,46 @@ td.text, th.text { text-align: left; min-width: 190px; }
 .steps { display: grid; gap: 18px; }
 .step-name { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; margin-bottom: 7px; }
 .step-name span:last-child { color: var(--ink-2); font-variant-numeric: tabular-nums; text-align: right; }
-.step-track { height: 16px; border-radius: 4px; background: rgba(var(--gold-rgb), .2); overflow: hidden; }
+.step-track { height: 16px; border-radius: 4px; background: rgba(var(--gold-rgb), .26); overflow: hidden; }
 .step-track i { display: block; height: 100%; background: var(--gold); border-radius: 4px 0 0 4px; }
 
 .notes { display: grid; gap: 28px 44px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .notes ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
 .notes li { color: var(--ink-2); max-width: 58ch; font-size: 15px; }
 .notes li strong { color: var(--ink); font-weight: 600; }
-footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--hair-2); color: var(--muted); font-size: 13px; }
+footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--hair-2); color: var(--muted); font-size: 13.5px; }
 
 /* Tooltip */
-.tip { position: fixed; z-index: 30; pointer-events: none; max-width: 300px; padding: 11px 13px; border-radius: 10px; background: var(--ink); color: #10192a;
+.tip { position: fixed; z-index: 30; pointer-events: none; max-width: 300px; padding: 11px 13px; border-radius: 10px; background: var(--ink); color: var(--tip-ink);
   font-size: 13px; line-height: 1.35; box-shadow: 0 10px 34px rgba(0,0,0,.45); }
 .tip-title { font-weight: 700; font-size: 14px; }
-.tip-note { color: #4a556a; margin-top: 2px; }
+.tip-note { color: var(--tip-muted); margin-top: 2px; }
 .tip-row { display: flex; gap: 14px; justify-content: space-between; align-items: baseline; margin-top: 5px; }
-.tip-row span { color: #4a556a; }
+.tip-row span { color: var(--tip-muted); }
 .tip-row i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
 .tip-row strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 @media (prefers-reduced-motion: no-preference) {
   .home-ring { animation: pulse 2.6s ease-out infinite; }
   @keyframes pulse { from { transform: scale(1); opacity: .6; } to { transform: scale(3.2); opacity: 0; } }
-  .bar-track i, .meter i, .step-track i { transition: width .5s ease; }
+  .meter i, .step-track i, .prov-track i { transition: width .7s ease; }
+  .share-bar i { transition: flex-grow 1.1s ease; }
+  .pulse { animation: travel 1.1s linear infinite; }
+  @keyframes travel { to { stroke-dashoffset: -31; } }
+  /* chapters rise into place as they are reached */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.in .waffle i { animation: pop .45s cubic-bezier(.2,.9,.3,1.3) both; animation-delay: calc(var(--i) * 9ms); }
+  @keyframes pop { from { opacity: 0; transform: scale(.3); } }
+}
+@media print {
+  body { background: var(--ground); }
+  .topbar, .map-wrap { position: static; }
+  .topbar nav, .ghost, .seg, .tip, .map-hint, .pulse { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .fig, .fact, .callout, .manifest, .prov-row, .gap-row { break-inside: avoid; }
+  .fig, .manifest { box-shadow: none; }
+  .chapter { margin-top: 40px; }
 }
 </style>
 <!--BODY-->
@@ -216,6 +273,7 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--hair-2
     <span class="brand"><i></i>Alberta Trade Outlook</span>
     <nav aria-label="Chapters">
       <a href="#atlas">The map</a><a href="#customer">One customer</a><a href="#growth">Room to grow</a><a href="#tariff">The tariff test</a><a href="#trust">The fine print</a>
+      <button class="ghost" type="button" id="theme" aria-pressed="false">Light</button>
     </nav>
   </header>
   <main>
@@ -264,6 +322,22 @@ const km = v => v.toLocaleString("en-CA") + " km";
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const GOLD = "var(--gold)", SKY = "var(--sky)", NEUTRAL = "var(--neutral)";
 const gold = a => "rgba(var(--gold-rgb)," + a + ")";
+/* Theme: dark by default, light on request and for printing. Charts that compute colours repaint. */
+const root = document.documentElement, repaint = [];
+const theme = () => root.dataset.theme === "light" ? "light" : "dark";
+function setTheme(name) {
+  if (name === "light") root.dataset.theme = "light"; else delete root.dataset.theme;
+  repaint.forEach(f => f());
+}
+/* One-hue ramp for the heat table: close to the surface for small shares, strongest for large ones. */
+const RAMP = { dark: ["#14213a", "#7a5310", "#eda100", "#ffe08a"], light: ["#f4f0e6", "#f3d488", "#d08a00", "#7d4e00"] };
+function ramp(t) {
+  const stops = RAMP[theme()].map(c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)));
+  const at = Math.min(1, Math.max(0, t)) * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(at)), f = at - i;
+  const rgb = stops[i].map((c, k) => Math.round(c + (stops[i + 1][k] - c) * f));
+  const light = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+  return { fill: "rgb(" + rgb.join(",") + ")", ink: light > 0.5 ? "#1b1403" : "#f7f3ea" };
+}
 const emphasise = (text, word) => {            // put one phrase of a heading in the accent colour
   const i = text.indexOf(word);
   return i < 0 ? [text] : [text.slice(0, i), h("em", { text: word }), text.slice(i + word.length)];
@@ -296,12 +370,13 @@ function tipOn(node, make, focusable = true) {
 window.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
 
 /* ---------- shared pieces ---------- */
+let chapterNo = 0;
 function chapterHead(eyebrow, title, accent, dek) {
-  return h("div", { class: "chapter-head" }, h("p", { class: "eyebrow", text: eyebrow }),
+  return h("div", { class: "chapter-head" }, h("p", { class: "eyebrow" }, h("b", { text: String(++chapterNo).padStart(2, "0") }), eyebrow),
     h("h2", {}, emphasise(title, accent)), dek ? h("p", { class: "dek", text: dek }) : null);
 }
 function facts(items) {
-  return h("dl", { class: "facts" }, items.map(f => h("div", { class: "fact" },
+  return h("dl", { class: "facts" }, items.map(f => h("div", { class: "fact" + (f.lead ? " lead" : "") },
     h("dt", { text: f.label }), h("dd", {}, h("div", { class: "big num", text: f.value }), f.note ? h("div", { class: "note", text: f.note }) : null))));
 }
 function makeTable(t) {
@@ -365,6 +440,9 @@ function renderAtlas(root) {
   const heading = [
     h("div", {}, h("p", { class: "eyebrow", text: "Alberta merchandise exports, " + D.year }),
       h("h1", {}, emphasise("Alberta sold " + moneyWords(q.total) + " abroad. One customer bought " + Math.round(us.share) + "% of it.", "One customer"))),
+    h("div", { class: "share-strip", role: "img", "aria-label": us.name + " " + pct(us.share) + " of exports, every other market " + pct(100 - us.share) },
+      h("div", { class: "share-bar" }, h("i", { style: "flex:" + (calm ? us.share : 1) + " 1 0" }), h("i", { style: "flex:" + (calm ? 100 - us.share : 1) + " 1 0" })),
+      h("div", { class: "share-labels" }, h("span", {}, us.name + " ", h("b", { text: pct(us.share) })), h("span", {}, "Every other market ", h("b", { text: pct(100 - us.share) })))),
     h("p", { class: "dek", text: "The map is the world as seen from Alberta: every market sits at its true distance and every line is a trade route drawn to scale. Switch between what Alberta sold and what a statistical model says it could sell, then pick a market to see what is in the shipment." })];
 
   /* --- SVG scaffold --- */
@@ -375,8 +453,10 @@ function renderAtlas(root) {
       s("feGaussianBlur", { stdDeviation: "3", result: "blur" }),
       s("feMerge", {}, s("feMergeNode", { in: "blur" }), s("feMergeNode", { in: "SourceGraphic" }))),
     s("radialGradient", { id: "sea", cx: "50%", cy: "50%", r: "50%" },
-      s("stop", { offset: "0", "stop-color": "#16253d" }), s("stop", { offset: "1", "stop-color": "#0c1626" }))));
-  svg.append(s("circle", { cx: M.cx, cy: M.cy, r: M.clipRadius, fill: "url(#sea)" }));
+      s("stop", { offset: "0", style: "stop-color:var(--sea-0)" }), s("stop", { offset: "1", style: "stop-color:var(--sea-1)" })),
+    s("filter", { id: "haze", x: "-20%", y: "-20%", width: "140%", height: "140%" }, s("feGaussianBlur", { stdDeviation: "16" }))));
+  svg.append(s("circle", { class: "halo", cx: M.cx, cy: M.cy, r: M.clipRadius, filter: "url(#haze)" }),
+    s("circle", { cx: M.cx, cy: M.cy, r: M.clipRadius, fill: "url(#sea)" }));
   const land = s("g", { "clip-path": "url(#disc)" });
   const landByIso = {};
   M.land.forEach(c => { const p = s("path", { class: "land", d: c.d }); if (c.iso) (landByIso[c.iso] = landByIso[c.iso] || []).push(p); land.append(p); });
@@ -387,7 +467,8 @@ function renderAtlas(root) {
     s("text", { class: "ring-label", x: M.cx + (r.r + 3) * Math.sin(bearing), y: M.cy - (r.r + 3) * Math.cos(bearing), "text-anchor": "end", text: km(r.km) })));
   svg.append(s("circle", { class: "ring", cx: M.cx, cy: M.cy, r: M.clipRadius, style: "stroke:var(--hair)" }));
   const gFlows = s("g", { filter: "url(#glow)" }), gDots = s("g"), gLabels = s("g"), gHits = s("g");
-  svg.append(gFlows, gDots,
+  const pulse = s("line", { class: "pulse", x1: M.cx, y1: M.cy });   // dots travelling along the selected route
+  svg.append(gFlows, pulse, gDots,
     s("circle", { class: "home-ring", cx: M.cx, cy: M.cy, r: 6 }), s("circle", { class: "home", cx: M.cx, cy: M.cy, r: 5.5 }),
     s("text", { class: "map-label", x: M.cx - 12, y: M.cy + 26, "text-anchor": "end", text: "Alberta" }), gLabels, gHits);
 
@@ -429,18 +510,32 @@ function renderAtlas(root) {
     });
     Object.entries(landByIso).forEach(([iso, paths]) => paths.forEach(p => p.classList.toggle("on", iso === state.iso)));
 
-    /* labels: the selected market, then the largest ones that do not collide */
+    const here = byIso[state.iso];
+    setAttrs(pulse, { x2: here.x, y2: here.y });
+    pulse.style.display = value(here) > 0 ? "" : "none";
+
+    /* labels: the selected market, then the largest ones; a label that would
+       collide moves up or down and is tied to its market by a thin line */
     gLabels.replaceChildren();
-    const placed = [];
-    const want = [byIso[state.iso]].concat(sorted.slice(0, 10).map(k => k.m)).filter((m, i, a) => m && a.indexOf(m) === i);
+    const boxes = [{ x0: M.cx - 96, x1: M.cx - 8, y0: M.cy + 6, y1: M.cy + 32 }];           // "Alberta"
+    const clash = b => boxes.some(o => b.x0 < o.x1 + 8 && b.x1 > o.x0 - 8 && b.y0 < o.y1 + 3 && b.y1 > o.y0 - 3);
+    const want = [here].concat(sorted.slice(0, 12).map(k => k.m)).filter((m, i, a) => m && value(m) > 0 && a.indexOf(m) === i);
     want.forEach(m => {
+      if (boxes.length > 9) return;
       const dx = m.x - M.cx, dy = m.y - M.cy, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
       const r = Math.max(3.5, width(value(m)) / 2 + 1.5) + 10;
-      const x = m.x + ux * r, y = m.y + uy * r + 6;
-      if (placed.length >= 6 || placed.some(p => Math.abs(p.x - x) < 170 && Math.abs(p.y - y) < 26)) return;
-      placed.push({ x, y });
-      gLabels.append(s("text", { class: "map-label", x, y, "text-anchor": ux > 0.25 ? "start" : ux < -0.25 ? "end" : "middle" },
-        m.name + " ", s("tspan", { text: money(value(m)) })));
+      const anchor = ux > 0.25 ? "start" : ux < -0.25 ? "end" : "middle";
+      const w = (m.name.length + money(value(m)).length + 1) * 9.6;
+      for (const shift of [0, -26, 26, -52, 52, -78, 78]) {
+        const x = m.x + ux * r, y = m.y + uy * r + 6 + shift;
+        const x0 = anchor === "start" ? x : anchor === "end" ? x - w : x - w / 2;
+        const box = { x0, x1: x0 + w, y0: y - 19, y1: y + 6 };
+        if (clash(box)) continue;
+        boxes.push(box);
+        if (shift) gLabels.append(s("line", { class: "leader", x1: m.x, y1: m.y, x2: anchor === "middle" ? x : x + (anchor === "start" ? -4 : 4), y2: y - 6 }));
+        gLabels.append(s("text", { class: "map-label", x, y, "text-anchor": anchor }, m.name + " ", s("tspan", { text: money(value(m)) })));
+        return;
+      }
     });
 
     /* panel text */
@@ -479,8 +574,13 @@ function renderAtlas(root) {
         h("li", {}, h("i", { class: "key-line", style: "background:var(--gold)" }), "Sold in " + D.year),
         h("li", {}, h("i", { class: "key-line", style: "background:var(--sky)" }), "Model-estimated potential"),
         h("li", {}, "Thicker line, more trade"),
-        h("li", {}, h("i", { class: "key-ring" }), "Rings mark distance from Alberta")))));
+        h("li", {}, h("i", { class: "key-ring" }), "Rings mark distance from Alberta")),
+      h("p", { class: "map-hint", text: "Select any market on the map or in the list to see what is in the shipment." }))));
   draw();
+  if (!calm) requestAnimationFrame(() => requestAnimationFrame(() => {                 // the opening strip fills to its shares
+    const [a, b] = root.querySelectorAll(".share-bar i");
+    a.style.flexGrow = us.share; b.style.flexGrow = 100 - us.share;
+  }));
 
   if (!calm) {                                          // routes draw outward from Alberta on first view
     marks.forEach((k, i) => {
@@ -513,7 +613,7 @@ function renderCustomer(root) {
   exact.map((e, i) => [e - base[i], i]).sort((a, b) => b[0] - a[0]).slice(0, 100 - base.reduce((a, b) => a + b, 0)).forEach(([, i]) => base[i]++);
   const squares = h("div", { class: "waffle", role: "img", "aria-label": "One hundred squares showing the share of exports by market" });
   groups.forEach((g, i) => { for (let k = 0; k < base[i]; k++) {
-    const sq = h("i", { style: "background:" + g.color });
+    const sq = h("i", { style: "background:" + g.color + ";--i:" + squares.childElementCount });
     tipOn(sq, () => ({ title: g.name, rows: [{ k: "Exports", v: money(g.value) }, { k: "Share of total", v: pct(exact[i]) }] }), false);
     squares.append(sq);
   } });
@@ -528,7 +628,7 @@ function renderCustomer(root) {
       table: { cols: ["Rank", "Market", "Exports", "Share of total"], text: [1], rows: top.map((d, i) => [i + 1, d.name, money(d.value), pct(d.share, 2)]) },
     }),
     facts([
-      { label: "Sold to the " + us.name, value: money(us.value), note: pct(us.share) + " of all exports" },
+      { label: "Sold to the " + us.name, value: money(us.value), note: pct(us.share) + " of all exports", lead: true },
       { label: "Of that, " + crude.name.toLowerCase() + " alone", value: money(crude.sold), note: pct(crude.sold / us.value * 100, 0) + " of sales to the " + us.name },
       { label: "Sold to every other market combined", value: money(q.total - us.value), note: next.name + " is the largest at " + money(next.value) },
     ])));
@@ -556,7 +656,8 @@ function renderGrowth(root) {
         h("div", { class: "gap-link", style: "left:" + at(lo) + ";width:" + at(hi - lo) }),
         h("div", { class: "gap-dot", style: "left:" + at(m.sold) + ";background:var(--gold)" }),
         h("div", { class: "gap-dot", style: "left:" + at(m.potential) + ";background:var(--sky)" })),
-      h("div", { class: "gap-vals" }, h("i", { style: "background:var(--gold)" }), money(m.sold), h("i", { style: "background:var(--sky)" }), money(m.potential)));
+      h("div", { class: "gap-vals" }, h("i", { style: "background:var(--gold)" }), money(m.sold), h("i", { style: "background:var(--sky)" }), money(m.potential),
+        h("span", { class: "gap-pill" + (m.potential < m.sold ? " down" : ""), text: (m.potential < m.sold ? "\u2212" : "+") + money(Math.abs(m.potential - m.sold)) })));
     tipOn(row, () => ({ title: m.name, note: km(m.km) + " from Alberta", rows: [
       { k: "Sold in " + D.year, v: money(m.sold), color: GOLD }, { k: "Model-estimated potential", v: money(m.potential), color: SKY },
       { k: "Range across model settings", v: money(m.low) + " to " + money(m.high) }, { k: "Potential compared with sales", v: times(m.potential / m.sold) }] }));
@@ -568,7 +669,8 @@ function renderGrowth(root) {
     legend: h("ul", { class: "legend" },
       h("li", {}, h("i", { class: "sw", style: "background:var(--gold)" }), "Sold in " + D.year),
       h("li", {}, h("i", { class: "sw", style: "background:var(--sky)" }), "Model-estimated potential"),
-      h("li", {}, h("i", { class: "sw-band", style: "background:rgba(var(--sky-rgb),.28)" }), "Range across " + q.specifications + " model settings")),
+      h("li", {}, h("i", { class: "sw-band", style: "background:rgba(var(--sky-rgb),.28)" }), "Range across " + q.specifications + " model settings"),
+      h("li", {}, h("i", { class: "sw-band", style: "background:rgba(var(--sky-rgb),.2);height:12px;border-radius:6px" }), "Gap between the two")),
     chart: rows,
     table: { cols: ["Market", "Sold in " + D.year, "Estimated potential", "Lowest setting", "Highest setting"],
       rows: tops.map(m => [m.name, money(m.sold), money(m.potential), money(m.low), money(m.high)]) },
@@ -591,48 +693,44 @@ function renderTariff(root) {
     "From August 19, 2026 the United States applies a 50% tariff, under Section 338, to three lists of Canadian products. Exposure here is last year's exports in the listed product groups: the value of trade affected, not the cost of the tariff."));
   root.append(facts([
     { label: "Canada's exposed exports", value: money(ca.exposed), note: pct(ca.intensityUs) + " of Canada's exports to the U.S." },
-    { label: "Alberta's exposed exports", value: money(ab.exposed), note: pct(ab.shareOfCanada) + " of the national total" },
+    { label: "Alberta's exposed exports", value: money(ab.exposed), note: pct(ab.shareOfCanada) + " of the national total", lead: true },
     { label: "Share of Alberta's exports that is exposed", value: pct(ab.intensity), note: "Canada as a whole: " + pct(ca.intensity) },
     { label: "Alberta's exposure after likely exemptions", value: money(ab.net), note: "Goods already under other U.S. tariffs, and civil-aircraft parts, are excluded" },
   ]));
 
-  /* --- provinces: tiles + ranked bars, one switch for both --- */
-  const grid = { YT: [1, 1], NT: [2, 1], NU: [3, 1], BC: [1, 2], AB: [2, 2], SK: [3, 2], MB: [4, 2], ON: [5, 2], QC: [6, 2], NL: [7, 2], NB: [6, 3], PE: [7, 3], NS: [8, 3] };
-  let mode = "value", fig = h("div");
-  function drawProvinces() {
-    const byValue = mode === "value", val = p => byValue ? p.exposed : p.intensity, show = p => byValue ? money(p.exposed) : pct(p.intensity);
-    const max = Math.max(...q.provinces.map(val));
-    const tipFor = p => () => ({ title: p.name, rows: [
-      { k: "Exposed exports", v: money(p.exposed) }, { k: "Share of Canada's exposure", v: pct(p.shareOfCanada) },
-      { k: "Share of own exports", v: pct(p.intensity, 2) }, { k: "After likely exemptions", v: money(p.net) }] });
-    const tiles = h("div", { class: "tiles" }, q.provinces.map(p => {
-      const a = 0.07 + 0.93 * val(p) / max;
-      const t = h("div", { class: "tile" + (p.code === "AB" ? " ab" : ""), style: "grid-column:" + grid[p.code][0] + ";grid-row:" + grid[p.code][1] + ";background:" + gold(a.toFixed(3)) + ";color:" + (a > 0.55 ? "var(--on-gold)" : "var(--ink)") },
-        h("b", { text: p.code }), h("span", { text: byValue && p.exposed < 1e6 ? "<C$1 M" : show(p) }));
-      tipOn(t, tipFor(p));
-      return t;
-    }));
-    const list = (byValue ? q.provinces : q.provinces.concat([ca])).filter(p => p.exposed >= 1e7).sort((a, b) => val(b) - val(a));
-    const bars = h("div", { class: "bars" }, list.map(p => {
-      const row = h("div", { class: "bar-row" + (p.code === "AB" || p.code === "CA" ? " em" : "") },
+  /* --- provinces: one row each, dollars beside share of own exports --- */
+  const shown = q.provinces.filter(p => p.exposed >= 1e7).sort((a, b) => b.exposed - a.exposed);
+  const small = q.provinces.filter(p => p.exposed < 1e7);
+  const maxValue = shown[0].exposed, maxShare = Math.max(ca.intensity, ...shown.map(p => p.intensity)) * 1.04;
+  const kValue = "Exposed exports", kShare = "Share of the province's own exports";
+  const provRows = h("div", { class: "prov" },
+    h("div", { class: "prov-row head" }, h("div", { text: "Province" }), h("div", { text: kValue }), h("div", { text: kShare })),
+    shown.map(p => {
+      const row = h("div", { class: "prov-row" + (p.code === "AB" ? " em" : "") },
         h("div", { text: p.name }),
-        h("div", { class: "bar-track" }, h("i", { style: "width:" + (val(p) / max * 100) + "%;background:" + (p.code === "AB" ? GOLD : p.code === "CA" ? "var(--ink-2)" : NEUTRAL) })),
-        h("div", { class: "v", text: show(p) }));
-      tipOn(row, tipFor(p));
+        h("div", { class: "prov-cell", "data-k": kValue },
+          h("div", { class: "prov-track" }, h("i", { class: "gross", style: "width:" + (p.exposed / maxValue * 100) + "%" }), h("i", { class: "net", style: "width:" + (p.net / maxValue * 100) + "%" })),
+          h("span", { class: "v", text: money(p.exposed) })),
+        h("div", { class: "prov-cell", "data-k": kShare },
+          h("div", { class: "prov-track" }, h("i", { class: "net", style: "width:" + (p.intensity / maxShare * 100) + "%" }), h("u", { class: "ref", style: "left:" + (ca.intensity / maxShare * 100) + "%" })),
+          h("span", { class: "v", text: pct(p.intensity) })));
+      tipOn(row, () => ({ title: p.name, rows: [
+        { k: "Exposed exports", v: money(p.exposed) }, { k: "After likely exemptions", v: money(p.net) },
+        { k: "Share of Canada's exposure", v: pct(p.shareOfCanada) }, { k: "Share of own exports", v: pct(p.intensity, 2) }] }));
       return row;
     }));
-    const next = figure({
-      title: byValue ? "Ontario and Quebec carry most of the dollars" : "Measured against its own exports, Alberta is barely touched",
-      sub: byValue ? "Exposed exports by province and territory. Brighter tiles mean more; Alberta is outlined."
-        : "Exposed exports as a share of everything each province exports. Brighter tiles mean a larger share; the lighter bar is Canada as a whole.",
-      chart: h("div", { class: "prov-split" }, tiles, bars),
-      table: { cols: ["Province or territory", "Exposed exports", "Share of Canada", "Share of own exports", "Share of exports to U.S.", "After likely exemptions"],
-        rows: q.provinces.slice().sort((a, b) => b.exposed - a.exposed).concat([ca]).map(p => [p.name, money(p.exposed), pct(p.shareOfCanada), pct(p.intensity, 2), pct(p.intensityUs, 2), money(p.net)]) },
-    });
-    fig.replaceWith(next); fig = next;
-  }
-  root.append(h("div", { class: "controls" }, segmented("prov-mode", [{ value: "value", label: "Dollar value" }, { value: "share", label: "Share of exports" }], mode, v => { mode = v; drawProvinces(); })), fig);
-  drawProvinces();
+  root.append(figure({
+    title: "Ontario and Quebec carry the dollars. Alberta is barely touched.",
+    sub: "Left: exposed exports by province. Right: the same exports as a share of everything the province sells abroad. Alberta is highlighted.",
+    legend: h("ul", { class: "legend" },
+      h("li", {}, h("i", { class: "sw-box", style: "background:rgb(var(--steel-rgb))" }), "Remains after likely exemptions"),
+      h("li", {}, h("i", { class: "sw-box", style: "background:rgba(var(--steel-rgb),.34)" }), "Overlaps other U.S. tariffs or the aircraft exemption"),
+      h("li", {}, h("i", { class: "sw-dash" }), "Canada as a whole, " + pct(ca.intensity))),
+    chart: provRows,
+    table: { cols: ["Province or territory", "Exposed exports", "Share of Canada", "Share of own exports", "Share of exports to U.S.", "After likely exemptions"],
+      rows: q.provinces.slice().sort((a, b) => b.exposed - a.exposed).concat([ca]).map(p => [p.name, money(p.exposed), pct(p.shareOfCanada), pct(p.intensity, 2), pct(p.intensityUs, 2), money(p.net)]) },
+    note: small.length ? "Not drawn: " + small.map(p => p.name).join(", ") + ", with " + money(small.reduce((a, p) => a + p.exposed, 0)) + " between them." : null,
+  }));
 
   /* --- Alberta's exposed products, and the mix by province --- */
   const prods = q.albertaProducts;
@@ -651,19 +749,21 @@ function renderTariff(root) {
       rows: prods.map(p => [p.hs4, p.official, money(p.exposed), pct(p.share), p.mayBeExempt ? "Yes" : "No"]) },
     note: "The other " + (q.albertaHeadings - prods.length) + " product groups add " + money(q.albertaOtherExposed) + ". \"May be exempt\" marks products that overlap goods already covered by other U.S. tariffs or by the civil-aircraft exemption.",
   });
+  const heatMax = Math.max(...q.mix.flatMap(p => p.shares));
   const heat = h("table", { class: "heat" },
     h("thead", {}, h("tr", {}, h("th", { scope: "col", text: "Province" }), q.mixGroups.map(g => h("th", { scope: "col", title: g, text: SHORT_GROUP[g] || g })))),
     h("tbody", {}, q.mix.map(p => h("tr", { class: p.code === "AB" ? "em" : null }, h("th", { scope: "row", text: p.name }),
       p.shares.map((v, i) => {
-        const a = Math.min(1, 0.05 + v / 62);
-        const td = h("td", { class: "cell", style: "background:" + gold(a.toFixed(3)) + ";color:" + (a > 0.55 ? "var(--on-gold)" : "var(--ink)"), text: Math.round(v) + "%" });
+        const td = h("td", { class: "cell" + (v === Math.max(...p.shares) ? " peak" : ""), text: Math.round(v) + "%" });
+        const paint = () => { const c = ramp(Math.pow(v / heatMax, 0.75)); td.style.background = c.fill; td.style.color = c.ink; };
+        paint(); repaint.push(paint);
         tipOn(td, () => ({ title: p.name, note: q.mixGroups[i], rows: [{ k: "Share of exposure", v: pct(v) }, { k: "Value", v: money(p.exposed * v / 100) }] }), false);
         return td;
       })))));
   const abMix = q.mix.find(p => p.code === "AB"), abLead = q.mixGroups[abMix.shares.indexOf(Math.max(...abMix.shares))];
   const mixFig = figure({
     title: "Alberta's exposure leans on " + abLead.toLowerCase(),
-    sub: "Share of each province's exposed exports by product group. Brighter means a larger share.",
+    sub: "Share of each province's exposed exports by product group. Stronger colour means a larger share; each province's largest group is outlined.",
     chart: h("div", { class: "tbl-wrap" }, heat),
   });
   root.append(h("div", { class: "split wide-right" }, abFig, mixFig));
@@ -705,6 +805,7 @@ function renderTrust(root) {
       li("World Bank.", "Size, income and other indicators for each country."),
       li("Budget Lab at Yale.", "The U.S. Section 338 and Section 232 product lists."),
       li("Natural Earth.", "Country outlines for the map.")))));
+  root.append(h("footer", { text: "Alberta Trade Outlook. Built from public data; figures are estimates, not forecasts." }));
 }
 
 renderAtlas(document.getElementById("atlas"));
@@ -712,4 +813,32 @@ renderCustomer(document.getElementById("customer"));
 renderGrowth(document.getElementById("growth"));
 renderTariff(document.getElementById("tariff"));
 renderTrust(document.getElementById("trust"));
+
+/* ---------- page behaviour: theme switch, printing, chapter reveal, current chapter ---------- */
+const themeBtn = document.getElementById("theme");
+function applyTheme(name) {
+  setTheme(name);
+  themeBtn.textContent = name === "light" ? "Dark" : "Light";
+  themeBtn.setAttribute("aria-label", "Switch to " + (name === "light" ? "dark" : "light") + " theme");
+}
+themeBtn.addEventListener("click", () => applyTheme(theme() === "light" ? "dark" : "light"));
+applyTheme(theme());
+let beforePrint = null;
+addEventListener("beforeprint", () => { beforePrint = theme(); setTheme("light"); });
+addEventListener("afterprint", () => { if (beforePrint) setTheme(beforePrint); beforePrint = null; });
+
+const chapters = [...document.querySelectorAll("main > section")];
+if ("IntersectionObserver" in window) {
+  if (!calm) {
+    const blocks = chapters.slice(1).flatMap(c => [...c.children]);
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }),
+      { rootMargin: "0px 0px -8% 0px" });
+    blocks.forEach(b => { b.classList.add("reveal"); seen.observe(b); });
+  }
+  const links = Object.fromEntries([...document.querySelectorAll(".topbar a")].map(a => [a.getAttribute("href").slice(1), a]));
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) Object.entries(links).forEach(([id, a]) => a.setAttribute("aria-current", String(id === e.target.id)));
+  }), { rootMargin: "-35% 0px -60% 0px" });
+  chapters.forEach(c => spy.observe(c));
+}
 </script>
