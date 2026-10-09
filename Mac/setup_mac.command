@@ -1,7 +1,7 @@
 #!/bin/bash
 # One-time set-up: creates a private Python environment in .venv and installs
 # the exact package versions used for the reported results.
-cd "$(dirname "$0")" || exit 1
+cd "$(dirname "$0")/.." || exit 1   # the project folder, one level up
 PY=$(command -v python3.13 || command -v python3)
 if [ -z "$PY" ] || ! "$PY" -c 'import sys; sys.exit(sys.version_info[:2] != (3, 13))'; then
   echo

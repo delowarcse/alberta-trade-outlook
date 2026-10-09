@@ -249,9 +249,19 @@ def show(html, close_after=None):
 
 
 def main(fragment_path=None, window=True, close_after=None):
-    html = render()
-    OUTPUT.write_text(html, encoding="utf-8")
-    print("  wrote {} ({:.0f} KB)".format(OUTPUT.relative_to(C.ROOT), len(html) / 1024))
+    try:
+        html = render()
+    except FileNotFoundError as exc:
+        # Rebuilding needs the downloaded map and country files. Without them,
+        # show the dashboard that is already there.
+        if not OUTPUT.exists():
+            raise
+        print("  {} has not been downloaded, so the page was not rebuilt; showing the "
+              "existing {}".format(getattr(exc, "filename", None) or exc, OUTPUT.relative_to(C.ROOT)))
+        html = OUTPUT.read_text(encoding="utf-8")
+    else:
+        OUTPUT.write_text(html, encoding="utf-8")
+        print("  wrote {} ({:.0f} KB)".format(OUTPUT.relative_to(C.ROOT), len(html) / 1024))
     if fragment_path:
         with open(fragment_path, "w", encoding="utf-8") as f:
             f.write(render(fragment=True))

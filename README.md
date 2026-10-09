@@ -7,8 +7,9 @@ Reproducible analysis behind two one-page reports:
 
 Everything, including the reports themselves, is rebuilt from public data by one
 command. The data is described in [DATA_SOURCES.md](DATA_SOURCES.md). To run it
-by double-clicking instead of typing commands, see [WINDOWS.md](WINDOWS.md) or
-[MAC.md](MAC.md). Figures quoted below are
+by double-clicking instead of typing commands, use the files in the `Windows`
+or `Mac` folder; each has a short guide ([Windows](Windows/WINDOWS.md),
+[Mac](Mac/MAC.md)). Figures quoted below are
 from the run of 2 October 2026 with the package versions pinned in
 `requirements.txt`.
 

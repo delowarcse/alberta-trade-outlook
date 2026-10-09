@@ -1,9 +1,12 @@
 # Running on a Windows PC
 
+The files in this `Windows` folder are double-click helpers. Keep the folder
+inside the project folder: they work on the project one level up.
+
 ## Only want to look at the dashboard?
 
-Open `outputs\dashboard.html` (double-click). It needs nothing installed and no
-internet connection.
+Open `outputs\dashboard.html` in the project folder (double-click). It needs
+nothing installed and no internet connection.
 
 ## Run the analysis
 
@@ -12,7 +15,7 @@ Nothing needs to be installed beforehand.
 1. Double-click `setup_windows.bat`. It creates a private environment in
    `.venv` and installs the exact package versions used for the results. If
    Python 3.13 is not already on the PC, it first downloads a private copy into
-   this folder (`.python313`); nothing is installed on the PC itself and no
+   the project folder (`.python313`); nothing is installed on the PC itself and no
    administrator rights are needed. This needs an internet connection and
    takes a few minutes. Do it once.
 2. Double-click one of:
@@ -34,7 +37,8 @@ then "Run anyway".
 
 ## If something goes wrong
 
-- "Run setup_windows.bat first": set-up has not been run in this folder.
+- "Run setup_windows.bat first": set-up has not been run for this copy of the
+  project.
 - "Could not download Python": set-up could not reach the internet. Connect and
   run it again, or install Python 3.13 (64-bit) from
   https://www.python.org/downloads/ first. Other Python versions, including

@@ -1,7 +1,7 @@
 @echo off
 setlocal
-rem pushd, not cd: it also works when the folder is on a network path.
-pushd "%~dp0"
+rem Work from the project folder, one level up. pushd, not cd: it also works on a network path.
+pushd "%~dp0.."
 rem Read and print text as UTF-8 regardless of the Windows language settings.
 set PYTHONUTF8=1
 rem One-time set-up: creates a private Python environment in .venv and installs

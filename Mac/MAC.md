@@ -1,9 +1,12 @@
 # Running on a Mac
 
+The files in this `Mac` folder are double-click helpers. Keep the folder inside
+the project folder: they work on the project one level up.
+
 ## Only want to look at the dashboard?
 
-Open `outputs/dashboard.html` (double-click). It needs nothing installed and no
-internet connection.
+Open `outputs/dashboard.html` in the project folder (double-click). It needs
+nothing installed and no internet connection.
 
 ## Run the analysis
 
@@ -33,7 +36,8 @@ Double-click `build_app_mac.command` after set-up. It produces
   once per file, because the files were downloaded from the internet.
 - "permission denied" or the file opens in a text editor: the download lost the
   file's run permission. Open Terminal, drag the project folder onto it after
-  typing `cd `, press Return, then run `chmod +x *.command`.
+  typing `cd `, press Return, then run `chmod +x Mac/*.command`.
 - "Python 3.13 was not found": install it from the link above. Other Python
   versions are refused on purpose, because they change the Question 1 figures.
-- "Run setup_mac.command first": set-up has not been run in this folder.
+- "Run setup_mac.command first": set-up has not been run for this copy of the
+  project.
