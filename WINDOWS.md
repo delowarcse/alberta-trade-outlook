@@ -7,12 +7,15 @@ internet connection.
 
 ## Run the analysis
 
-1. Install Python 3.13 (64-bit) from https://www.python.org/downloads/ and tick
-   "Add python.exe to PATH" in the installer.
-2. Double-click `setup_windows.bat`. It creates a private environment in
-   `.venv` and installs the exact package versions used for the results. This
-   needs an internet connection and takes a few minutes. Do it once.
-3. Double-click one of:
+Nothing needs to be installed beforehand.
+
+1. Double-click `setup_windows.bat`. It creates a private environment in
+   `.venv` and installs the exact package versions used for the results. If
+   Python 3.13 is not already on the PC, it first downloads a private copy into
+   this folder (`.python313`); nothing is installed on the PC itself and no
+   administrator rights are needed. This needs an internet connection and
+   takes a few minutes. Do it once.
+2. Double-click one of:
    - `run_analysis_windows.bat`: runs everything (about five minutes), rewrites
      the tables and attachment pages in `outputs`, then opens the dashboard in
      its own window.
@@ -32,10 +35,10 @@ then "Run anyway".
 ## If something goes wrong
 
 - "Run setup_windows.bat first": set-up has not been run in this folder.
-- "No suitable Python runtime found" or set-up fails at once: Python 3.13 is
-  not installed. Other versions, including newer ones, are not used, because
-  they change the Question 1 figures. Install 3.13 from the link above, or run
-  `winget install Python.Python.3.13` in a Command Prompt.
+- "Could not download Python": set-up could not reach the internet. Connect and
+  run it again, or install Python 3.13 (64-bit) from
+  https://www.python.org/downloads/ first. Other Python versions, including
+  newer ones, are not used, because they change the Question 1 figures.
 - "UNC paths are not supported" at the top of the window: the folder is on a
   network path. The message is harmless and the files still run.
 - The dashboard window does not open: it uses Microsoft Edge WebView2, which is
