@@ -226,7 +226,8 @@ def write_pdf(path, title, methodology, analysis, footer):
     regular, bold = _register_arial()
     body = ParagraphStyle("body", fontName=regular, fontSize=SIZE, leading=LEADING)
     head = ParagraphStyle("head", parent=body, fontName=bold, spaceBefore=5, spaceAfter=1)
-    bullet = ParagraphStyle("bullet", parent=body, leftIndent=14, bulletIndent=2)
+    bullet = ParagraphStyle("bullet", parent=body, leftIndent=14, bulletIndent=2,
+                            bulletFontName=regular, bulletFontSize=SIZE)   # the bullet itself is Arial 12 too
     story = [Paragraph(title, ParagraphStyle("title", parent=body, fontName=bold)),
              Paragraph("Methodology", head)]
     story += [Paragraph(t, bullet, bulletText="\u2022") for t in methodology]
