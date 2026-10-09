@@ -1,2 +1,4 @@
 # Mac launchers must keep Unix line endings, even when checked out on Windows.
 *.command text eol=lf
+# Windows batch files need Windows line endings, wherever they are checked out.
+*.bat text eol=crlf

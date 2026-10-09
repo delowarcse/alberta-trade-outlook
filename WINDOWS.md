@@ -32,7 +32,12 @@ then "Run anyway".
 ## If something goes wrong
 
 - "Run setup_windows.bat first": set-up has not been run in this folder.
-- Set-up fails at once: Python is missing or older than 3.13.
+- "No suitable Python runtime found" or set-up fails at once: Python 3.13 is
+  not installed. Other versions, including newer ones, are not used, because
+  they change the Question 1 figures. Install 3.13 from the link above, or run
+  `winget install Python.Python.3.13` in a Command Prompt.
+- "UNC paths are not supported" at the top of the window: the folder is on a
+  network path. The message is harmless and the files still run.
 - The dashboard window does not open: it uses Microsoft Edge WebView2, which is
   part of Windows 11 and current Windows 10. Install "WebView2 Runtime" from
   Microsoft, or open `outputs\dashboard.html` instead.

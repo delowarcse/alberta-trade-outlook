@@ -1,6 +1,7 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+rem pushd, not cd: it also works when the folder is on a network path.
+pushd "%~dp0"
 rem Read and print text as UTF-8 regardless of the Windows language settings.
 set PYTHONUTF8=1
 if not exist ".venv\Scripts\python.exe" (
