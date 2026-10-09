@@ -808,9 +808,7 @@ function renderTrust(root) {
       li("World Bank.", "Size, income and other indicators for each country."),
       li("Budget Lab at Yale.", "The U.S. Section 338 and Section 232 product lists."),
       li("Natural Earth.", "Country outlines for the map.")))));
-  root.append(h("footer", {},
-    h("div", { class: "by" }, D.author, h("span", { text: D.authorTitle })),
-    h("div", { text: "Alberta Trade Outlook, " + D.generated + ". Built from public data; figures are estimates, not forecasts." })));
+  root.append(h("footer", {}, h("div", { class: "by" }, D.author, h("span", { text: D.authorTitle }))));
 }
 
 renderAtlas(document.getElementById("atlas"));
